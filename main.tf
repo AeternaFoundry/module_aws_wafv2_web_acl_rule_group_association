@@ -394,6 +394,15 @@ resource "aws_wafv2_web_acl_rule_group_association" "wafv2_web_acl_rule_group_as
     }
   }
 
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      update = timeouts.value.update
+    }
+  }
+
   dynamic "visibility_config" {
     for_each = each.value.visibility_config != null ? each.value.visibility_config : []
     content {

@@ -141,6 +141,10 @@ Optional:
                             - name (required)
                             - value (required)
             - name (required)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - update (optional)
     - visibility_config (block):
         - cloudwatch_metrics_enabled (required)
         - metric_name (required)
@@ -349,6 +353,11 @@ EOT
         name = string
       })))
     })))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      update = optional(string)
+    }))
     visibility_config = optional(list(object({
       cloudwatch_metrics_enabled = bool
       metric_name                = string
